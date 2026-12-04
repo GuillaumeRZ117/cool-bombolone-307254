@@ -80,7 +80,7 @@ main{padding-top:18px}
 .btn.ghost{background:var(--glass) linear-gradient(-75deg,rgba(255,255,255,.04),rgba(255,255,255,.14),rgba(255,255,255,.04));color:var(--ink);border:1px solid rgba(255,255,255,.16);box-shadow:rgba(255,255,255,.25) 0 1px 2px inset,rgba(0,0,0,.35) 0 -3px 4px inset,rgba(0,0,0,.45) 0 12px 28px}
 .btn.danger{background:var(--co2);color:var(--co);box-shadow:none}
 .btn:disabled{opacity:.45}
-.dock{position:fixed;left:0;right:0;bottom:calc(-1 * var(--gap,0px));z-index:25;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:max(6px,calc(env(safe-area-inset-bottom,0px) - var(--gap,0px)))}
 .bar{display:flex;gap:10px;padding:12px 0 10px}
 .bar .write{flex:1;height:56px;border-radius:999px;border:1px solid var(--gl);background:#1c1c1c;text-align:left;padding:0 22px;color:var(--mute);font-size:17px;box-shadow:rgba(255,255,255,.06) 0 1px 1px inset}
 .mic{width:56px;height:56px;border-radius:50%;border:0;background:var(--g);color:var(--gi);display:grid;place-items:center;flex:none;box-shadow:rgba(255,255,255,.5) 0 1px 1px inset,rgba(160,130,100,.28) 0 -2px 3px inset,rgba(240,220,200,.15) 0 8px 24px}
@@ -259,7 +259,7 @@ function viewPatients(){
   if(arch.length)h+='<details style="margin-top:18px"><summary class="sec" style="cursor:pointer">Patients archivés ('+arch.length+')</summary><div class="plist">'+arch.map(p=>'<button class="pt" data-pat="'+esc(p.id)+'">'+av(p)+'<div><b>'+esc(p.name)+'</b><span>Archivé</span></div></button>').join('')+'</div></details>';
   const lb=meta().lastBackup;const old=!lb||Date.now()-lb>7*864e5;
   h+='<p class="sec">Sauvegarde</p><div class="backup"><button class="btn" id="exp">Exporter</button><button class="btn ghost" id="impB">Importer</button><input type="file" id="imp" accept=".json,application/json" hidden></div><p class="bk'+(old&&S.notes.length?' warn':'')+'">'+(lb?'Dernière sauvegarde le '+esc(new Date(lb).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})):'Aucune sauvegarde pour l’instant')+'. Vos notes ne sont que sur cet appareil : exportez-les chaque semaine dans Fichiers ou iCloud Drive.</p>';
-  h+='<div class="privacy"><b>Confidentialité.</b> Vos notes restent uniquement sur cet appareil, rien n’est envoyé sur internet. Utilisez quand même des initiales ou des pseudonymes, et protégez votre téléphone par un code. Cette app ne remplace pas le dossier de soins officiel.</div><p class="ver">Relève 1.2.1 · '+screen.width+'×'+screen.height+' · '+innerWidth+'×'+innerHeight+(navigator.standalone?' · app':'')+'</p>';
+  h+='<div class="privacy"><b>Confidentialité.</b> Vos notes restent uniquement sur cet appareil, rien n’est envoyé sur internet. Utilisez quand même des initiales ou des pseudonymes, et protégez votre téléphone par un code. Cette app ne remplace pas le dossier de soins officiel.</div><p class="ver">Relève 1.2.2 · '+screen.width+'×'+screen.height+' · '+innerWidth+'×'+innerHeight+' · gap '+(getComputedStyle(document.documentElement).getPropertyValue('--gap')||'0')+(navigator.standalone?' · app':'')+'</p>';
   return h;
 }
 
